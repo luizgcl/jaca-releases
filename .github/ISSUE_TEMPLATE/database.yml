@@ -1,0 +1,45 @@
+name: Database support
+description: Ask for a database that Jaca cannot connect to yet
+title: "Support "
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: Jaca supports Postgres, MySQL, MariaDB, Redis and Valkey today. Search the open issues first, and add a 👍 if your database is already there.
+  - type: input
+    id: database
+    attributes:
+      label: Which database?
+      description: Include the versions you use.
+      placeholder: SQL Server 2022
+    validations:
+      required: true
+  - type: dropdown
+    id: compatible
+    attributes:
+      label: Does it speak the protocol of a database Jaca already supports?
+      options:
+        - I don't know
+        - "No"
+        - Yes, Postgres
+        - Yes, MySQL or MariaDB
+        - Yes, Redis
+    validations:
+      required: true
+  - type: textarea
+    id: compatible-result
+    attributes:
+      label: If it does, what happens when you connect with that type?
+      description: What works, what fails, and the error messages. Remove passwords and hosts.
+  - type: textarea
+    id: use
+    attributes:
+      label: What would you do with it in Jaca?
+      description: The features that matter most to you, such as browsing data, running queries, changing the structure or backups.
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: How you connect (hosted service, TLS, SSH, special sign-in), a Docker image for tests, or links to the documentation.
